@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>STB Fleet Observability</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>STB Fleet Observability</h1>
+        <p>Real-time device health, service degradation, telemetry, logs, and alerts.</p>
+      </div>
+      <div class="status-pill" id="refreshState">Live</div>
+    </header>
+
+    <main>
+      <section class="kpis">
+        <article><span>Total Devices</span><strong id="totalDevices">0</strong></article>
+        <article><span>Healthy</span><strong id="healthyDevices">0</strong></article>
+        <article><span>Warning</span><strong id="warningDevices">0</strong></article>
+        <article><span>Critical</span><strong id="criticalDevices">0</strong></article>
+        <article><span>Active Alerts</span><strong id="activeAlerts">0</strong></article>
+      </section>
+
+      <section class="toolbar">
+        <label>
+          Region
+          <select id="regionFilter"><option value="">All</option></select>
+        </label>
+        <label>
+          Firmware
+          <select id="firmwareFilter"><option value="">All</option></select>
+        </label>
+        <label>
+          Status
+          <select id="statusFilter">
+            <option value="">All</option>
+            <option value="healthy">Healthy</option>
+            <option value="warning">Warning</option>
+            <option value="critical">Critical</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="grid two">
+        <div class="panel">
+          <div class="panel-title">Regional Health</div>
+          <canvas id="regionChart"></canvas>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Firmware Health</div>
+          <canvas id="firmwareChart"></canvas>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">Device Fleet</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Device</th><th>Region</th><th>Firmware</th><th>Status</th><th>CPU</th><th>Memory</th><th>Temp</th><th>Signal</th><th>Loss</th><th>Buffering</th><th>Switch</th>
+              </tr>
+            </thead>
+            <tbody id="deviceRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="grid two">
+        <div class="panel">
+          <div class="panel-title">Recent Alerts</div>
+          <div id="alerts" class="event-list"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Device Logs</div>
+          <div id="logs" class="event-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
+

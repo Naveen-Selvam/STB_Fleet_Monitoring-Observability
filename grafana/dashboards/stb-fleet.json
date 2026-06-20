@@ -1,0 +1,45 @@
+{
+  "annotations": { "list": [] },
+  "editable": true,
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Telemetry Events",
+      "gridPos": { "x": 0, "y": 0, "w": 6, "h": 4 },
+      "targets": [{ "expr": "sum(rate(stb_telemetry_ingested_total[1m]))", "legendFormat": "events/sec" }]
+    },
+    {
+      "type": "timeseries",
+      "title": "Packet Loss by Region",
+      "gridPos": { "x": 6, "y": 0, "w": 9, "h": 8 },
+      "targets": [{ "expr": "avg by (region) (stb_packet_loss_percent)", "legendFormat": "{{region}}" }]
+    },
+    {
+      "type": "timeseries",
+      "title": "Temperature by Firmware",
+      "gridPos": { "x": 15, "y": 0, "w": 9, "h": 8 },
+      "targets": [{ "expr": "avg by (firmware_version) (stb_temperature_celsius)", "legendFormat": "{{firmware_version}}" }]
+    },
+    {
+      "type": "bargauge",
+      "title": "Signal Strength by Region",
+      "gridPos": { "x": 0, "y": 8, "w": 12, "h": 7 },
+      "targets": [{ "expr": "avg by (region) (stb_signal_strength_percent)", "legendFormat": "{{region}}" }]
+    },
+    {
+      "type": "timeseries",
+      "title": "Alerts by Rule",
+      "gridPos": { "x": 12, "y": 8, "w": 12, "h": 7 },
+      "targets": [{ "expr": "sum by (rule) (rate(stb_alerts_total[5m]))", "legendFormat": "{{rule}}" }]
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 39,
+  "tags": ["stb", "observability"],
+  "templating": { "list": [] },
+  "time": { "from": "now-15m", "to": "now" },
+  "title": "STB Fleet Observability",
+  "uid": "stb-fleet-observability",
+  "version": 1
+}
+

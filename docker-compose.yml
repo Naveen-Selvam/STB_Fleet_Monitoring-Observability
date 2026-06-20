@@ -1,0 +1,43 @@
+services:
+  stb-api:
+    build: .
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/summary')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  simulator:
+    build: .
+    command: ["python", "simulator/stb_simulator.py"]
+    volumes:
+      - ./simulator:/app/simulator
+    depends_on:
+      stb-api:
+        condition: service_healthy
+    environment:
+      - API_URL=http://stb-api:8000/api/telemetry
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      - stb-api
+
+  grafana:
+    image: grafana/grafana:11.4.0
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      - prometheus
+
